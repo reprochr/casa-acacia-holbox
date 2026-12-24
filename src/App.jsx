@@ -22,6 +22,32 @@ const photos = [
   "https://casaacacia.com/wp-content/uploads/PHOTO-2020-01-29-10-34-05.jpg",
 ];
 
+// Respaldo temporal: imágenes públicas asociadas a los anuncios de las propiedades.
+// Las URLs históricas oficiales siguen siendo la fuente principal. Estas alternativas
+// no se presentan como los archivos históricos originales.
+const photoFallbacks = [
+  "https://a0.muscache.com/im/pictures/f70c6033-89ef-4ce6-9ba2-45886caec122.jpg?im_w=1200",
+  "https://l.icdbcdn.com/oh/88f15831-ac40-4cd7-9185-c5d3e7ae0017.jpg?w=1200",
+  "https://l.icdbcdn.com/oh/c6aa6524-16b2-406c-8dee-4e17880226d4.jpg?w=1200",
+  "https://l.icdbcdn.com/oh/88f15831-ac40-4cd7-9185-c5d3e7ae0017.jpg?w=1200",
+  "https://l.icdbcdn.com/oh/c6aa6524-16b2-406c-8dee-4e17880226d4.jpg?w=1200",
+  "https://l.icdbcdn.com/oh/88f15831-ac40-4cd7-9185-c5d3e7ae0017.jpg?w=1200",
+  "https://a0.muscache.com/im/pictures/f70c6033-89ef-4ce6-9ba2-45886caec122.jpg?im_w=1200",
+  "https://l.icdbcdn.com/oh/88f15831-ac40-4cd7-9185-c5d3e7ae0017.jpg?w=1200",
+  "https://l.icdbcdn.com/oh/c6aa6524-16b2-406c-8dee-4e17880226d4.jpg?w=1200",
+  "https://l.icdbcdn.com/oh/88f15831-ac40-4cd7-9185-c5d3e7ae0017.jpg?w=1200",
+];
+
+const handlePhotoError = (event, index) => {
+  const fallback = photoFallbacks[index];
+  if (fallback && event.currentTarget.dataset.fallbackUsed !== "true") {
+    event.currentTarget.dataset.fallbackUsed = "true";
+    event.currentTarget.src = fallback;
+  } else {
+    event.currentTarget.style.visibility = "hidden";
+  }
+};
+
 const factIcons = [Users, BedDouble, Bath, Waves];
 
 export default function HomePage() {
@@ -216,7 +242,7 @@ export default function HomePage() {
 
       <main>
         <section className="hero" id="inicio">
-          <img className="hero-image" src={photos[0]} alt="Casa Acacia, casa vacacional frente al mar en Holbox" />
+          <img className="hero-image" src={photos[0]} onError={(event) => handlePhotoError(event, 0)} alt="Casa Acacia, casa vacacional frente al mar en Holbox" />
           <div className="hero-shade"/>
           <div className="hero-content">
             <p className="eyebrow light">{t.hero.eyebrow}</p>
@@ -236,13 +262,13 @@ export default function HomePage() {
         <section className="gallery-section reveal" id="galeria">
           <div className="section-wrap gallery-heading"><div><div className="section-kicker">{t.gallery.kicker}</div><h2>{t.gallery.titleA} <em>{t.gallery.titleEm}</em></h2></div><p>{t.gallery.copy}</p></div>
           <div className="gallery-grid">
-            {photos.map((src, i) => <button key={src} className={"gallery-photo photo-" + i} onClick={(event) => { const r = event.currentTarget.getBoundingClientRect(); setLightboxOrigin({x: `${r.left+r.width/2}px`, y: `${r.top+r.height/2}px`}); setLightbox(i); }} aria-label={t.gallery.expand + (i+1)}><img src={src} alt={t.gallery.alts[i % t.gallery.alts.length]} loading={i===0?"eager":"lazy"}/><span>{String(i+1).padStart(2,"0")} <ArrowUpRight size={15}/></span></button>)}
+            {photos.map((src, i) => <button key={src} className={"gallery-photo photo-" + i} onClick={(event) => { const r = event.currentTarget.getBoundingClientRect(); setLightboxOrigin({x: `${r.left+r.width/2}px`, y: `${r.top+r.height/2}px`}); setLightbox(i); }} aria-label={t.gallery.expand + (i+1)}><img src={src} onError={(event) => handlePhotoError(event, i)} alt={t.gallery.alts[i % t.gallery.alts.length]} loading={i===0?"eager":"lazy"}/><span>{String(i+1).padStart(2,"0")} <ArrowUpRight size={15}/></span></button>)}
           </div>
           <p className="photo-note">{t.gallery.note}</p>
         </section>
 
         <section className="feature-split section-wrap reveal">
-          <div className="feature-image"><img src={photos[4]} alt={t.feature.imageAlt} loading="lazy"/></div>
+          <div className="feature-image"><img src={photos[4]} onError={(event) => handlePhotoError(event, 4)} alt={t.feature.imageAlt} loading="lazy"/></div>
           <div className="feature-copy"><div className="section-kicker">{t.feature.kicker}</div><h2>{t.feature.titleA}<br/><em>{t.feature.titleEm}</em></h2><p>{t.feature.copy}</p><ul>{t.feature.items.map((item, i) => <li key={item}><span>0{i+1}</span> {item}</li>)}</ul></div>
         </section>
 
@@ -254,7 +280,7 @@ export default function HomePage() {
 
         <section className="location section-wrap reveal" id="ubicacion">
           <div className="location-copy"><div className="section-kicker">{t.location.kicker}</div><h2>{t.location.titleA}<br/><em>{t.location.titleEm}</em></h2><p>{t.location.copy}</p><div className="walk"><MapPin/><div><strong>{t.location.walkTitle}</strong><span>{t.location.walkText}</span></div></div><a className="text-link" href="https://www.google.com/maps/search/?api=1&query=Casa%20Acacia%20Holbox" target="_blank" rel="noopener noreferrer">{t.location.link} <ArrowUpRight size={16}/></a></div>
-          <div className="location-image"><img src={photos[5]} alt={t.location.imageAlt} loading="lazy"/><span>{t.location.imageTag}</span></div>
+          <div className="location-image"><img src={photos[5]} onError={(event) => handlePhotoError(event, 5)} alt={t.location.imageAlt} loading="lazy"/><span>{t.location.imageTag}</span></div>
         </section>
 
         <section className="policies reveal" id="politicas"><div className="section-wrap"><div className="section-kicker">{t.policies.kicker}</div><h2>{t.policies.titleA} <em>{t.policies.titleEm}</em></h2><div className="policy-grid">{t.policies.items.map((item) => <div key={item.title}><h3>{item.title}</h3><p>{item.text}</p></div>)}</div></div></section>
@@ -271,7 +297,7 @@ export default function HomePage() {
 
       {bookingOpen && <div className={`booking-overlay${bookingClosing ? " is-closing" : ""}`} style={{ "--booking-origin-x": bookingOrigin.x, "--booking-origin-y": bookingOrigin.y }} role="dialog" aria-modal="true" aria-label={lang === "es" ? "Reservaciones" : "Bookings"}><div className="booking-close"><button className="booking-back" type="button" onClick={closeBooking} aria-label={lang === "es" ? "Cerrar reservas" : "Close booking"}><X size={22}/><span>{bookingProperty === "cocos" ? "LOS COCOS · HOLBOX" : "CASA ACACIA · HOLBOX"}</span></button><small>{bookingProperty === "cocos" ? "LOS COCOS HOLBOX" : "CASA ACACIA"}</small><span className="booking-property-label">{lang === "es" ? "Reservaciones" : "Reservations"}</span><a className="booking-external" href={bookingListings[bookingProperty]} target="_blank" rel="noopener noreferrer">{lang === "es" ? "Abrir aparte" : "Open in tab"} <ArrowUpRight size={12}/></a></div><div className="booking-safety-note">{lang === "es" ? "Completa fechas y datos del huésped. Detente al llegar a la pantalla de pago: no introduzcas datos bancarios ni confirmes el pago." : "Complete dates and guest details. Stop when you reach the payment screen: do not enter payment details or submit payment."}</div><iframe title={bookingProperty === "cocos" ? "Reservar Los Cocos" : "Reservar Casa Acacia"} src={bookingListings[bookingProperty]} allow="fullscreen" referrerPolicy="strict-origin-when-cross-origin"/></div>}
       {contactNotice && <div className="contact-notice" role="status">{lang === "es" ? "Contacto por correo: info@casaacacia.com" : "Email contact: info@casaacacia.com"}</div>}
-      {lightbox >= 0 && <div className={`lightbox is-open${lightboxClosing ? " is-closing" : ""}`} style={{"--lightbox-origin-x":lightboxOrigin.x,"--lightbox-origin-y":lightboxOrigin.y}} role="dialog" aria-modal="true" aria-label={t.gallery.dialogLabel} onClick={closeLightbox}><button className="lightbox-close" onClick={(event) => { event.stopPropagation(); closeLightbox(event); }} aria-label={t.gallery.close}><X/></button><button className="lightbox-prev" onClick={(e) => {e.stopPropagation();setLightbox((lightbox + photos.length - 1)%photos.length)}} aria-label={t.gallery.prev}>‹</button><img key={photos[lightbox]} src={photos[lightbox]} alt={t.gallery.enlarged} onClick={(e) => e.stopPropagation()}/><button className="lightbox-next" onClick={(e) => {e.stopPropagation();setLightbox((lightbox + 1)%photos.length)}} aria-label={t.gallery.next}>›</button><span>{String(lightbox+1).padStart(2,"0")} / {String(photos.length).padStart(2,"0")}</span></div>}
+      {lightbox >= 0 && <div className={`lightbox is-open${lightboxClosing ? " is-closing" : ""}`} style={{"--lightbox-origin-x":lightboxOrigin.x,"--lightbox-origin-y":lightboxOrigin.y}} role="dialog" aria-modal="true" aria-label={t.gallery.dialogLabel} onClick={closeLightbox}><button className="lightbox-close" onClick={(event) => { event.stopPropagation(); closeLightbox(event); }} aria-label={t.gallery.close}><X/></button><button className="lightbox-prev" onClick={(e) => {e.stopPropagation();setLightbox((lightbox + photos.length - 1)%photos.length)}} aria-label={t.gallery.prev}>‹</button><img key={photos[lightbox]} src={photos[lightbox]} onError={(event) => handlePhotoError(event, lightbox)} alt={t.gallery.enlarged} onClick={(e) => e.stopPropagation()}/><button className="lightbox-next" onClick={(e) => {e.stopPropagation();setLightbox((lightbox + 1)%photos.length)}} aria-label={t.gallery.next}>›</button><span>{String(lightbox+1).padStart(2,"0")} / {String(photos.length).padStart(2,"0")}</span></div>}
     </>
   );
 }
