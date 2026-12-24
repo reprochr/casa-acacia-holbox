@@ -13,6 +13,8 @@ export const siteContent = {
       ["Amenidades", "#amenidades"],
       ["Holbox", "#ubicacion"],
       ["Políticas", "#politicas"],
+      ["Experiencias", "#experiencias"],
+      ["Los Cocos", "#los-cocos"],
     ],
     hero: {
       eyebrow: "UNA CASA FRENTE AL MAR · HOLBOX",
@@ -162,6 +164,8 @@ export const siteContent = {
       ["Amenities", "#amenidades"],
       ["Holbox", "#ubicacion"],
       ["Policies", "#politicas"],
+      ["Experiences", "#experiencias"],
+      ["Los Cocos", "#los-cocos"],
     ],
     hero: {
       eyebrow: "A HOUSE BY THE SEA · HOLBOX",
