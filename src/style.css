@@ -305,3 +305,26 @@ html{scroll-padding-top:86px}
 .contact-notice:hover{background:var(--muted);color:var(--cream)}
 @media(max-width:800px){.journey-nav{justify-content:flex-start;padding:15px 6vw;gap:22px}.journey-nav>span{position:sticky;left:0;background:var(--cream);padding-right:4px}.journey-nav a{font-size:10px}.site-header{scroll-margin-top:0}}
 @media(prefers-reduced-motion:reduce){.skip-link,.journey-nav a{transition:none}}
+
+
+/* Property comparison: make the choice clear before sending guests to booking. */
+.stay-compare{padding-top:clamp(76px,9vw,130px);padding-bottom:clamp(76px,9vw,130px)}
+.stay-compare-heading{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin:24px 0 38px}
+.stay-compare-heading h2{margin:0;font:400 clamp(38px,5.5vw,68px)/1.05 var(--serif);letter-spacing:-.04em}
+.stay-compare-heading h2 em{color:var(--sage);font-weight:400}
+.stay-compare-heading>p{max-width:420px;margin:0 0 5px;color:var(--muted);font-size:13px;line-height:1.8}
+.stay-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.stay-card{display:flex;flex-direction:column;align-items:flex-start;min-height:310px;padding:clamp(24px,4vw,42px);border:1px solid var(--line);background:var(--cream)}
+.stay-card-primary{background:var(--sand)}
+.stay-card-label{color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.2em}
+.stay-card h3{margin:24px 0 10px;font:400 clamp(26px,3vw,36px)/1.15 var(--serif)}
+.stay-card>p{max-width:430px;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.stay-card-facts{display:flex;flex-wrap:wrap;gap:14px 22px;margin:28px 0}
+.stay-card-facts span{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-size:10px}
+.stay-card-facts svg{color:var(--sage)}
+.stay-card .button{margin-top:auto}
+.stay-compare-note{margin:18px 0 0;color:var(--muted);font-size:10px;line-height:1.7}
+:root[data-theme="dark"] .stay-card-primary{background:#202923}
+:root[data-theme="dark"] .stay-card{border-color:var(--line)}
+@media(max-width:700px){.stay-compare-heading{grid-template-columns:1fr;gap:14px}.stay-compare-grid{grid-template-columns:1fr}.stay-card{min-height:0}.stay-card .button{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.stay-card,.stay-card .button{transition:none}}
