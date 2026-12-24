@@ -1,5 +1,8 @@
 # Casa Acacia Holbox
 
+**Sitio publicado (GitHub Pages):** https://reprochr.github.io/casa-acacia-holbox/  
+**Repositorio:** https://github.com/reprochr/casa-acacia-holbox
+
 Sitio web React + Vite para Casa Acacia. Publicación configurada mediante GitHub Actions y GitHub Pages.
 
 ## Desarrollo
@@ -7,25 +10,25 @@ Sitio web React + Vite para Casa Acacia. Publicación configurada mediante GitHu
 - Ejecutar localmente: `npm run dev`
 - Generar compilación: `npm run build`
 
-## Reservas
-Los botones enlazan al motor externo de Holbox Beach Rental:
+## Reservas y disponibilidad
+Los botones de ambas propiedades dirigen al motor externo de Holbox Beach Rental:
 - Casa Acacia: https://holboxbeachrental.com/en/casa-acacia
 - Los Cocos: https://holboxbeachrental.com/en/los-cocos-holbox-beach-rental
 
-No se ha configurado una integración directa con Cloudbeds/Lodgify. No se debe presentar el sitio como integrado hasta disponer de los datos oficiales del motor de reservas y verificar el flujo.
+El sitio incluye una comparación de las dos estancias y un acceso al calendario externo. No hay integración API confirmada con Cloudbeds/Lodgify; disponibilidad, precios y confirmación se consultan en la plataforma externa. No presentar el sitio como conectado a un PMS sin credenciales, identificador de propiedad y prueba técnica.
 
 ## Fotografías
-Las rutas originales de Casa Acacia en `casaacacia.com` se mantienen como fuente principal. Se añadieron respaldos remotos para algunos fallos de carga, basados en imágenes públicas asociadas a los anuncios. No se ha podido verificar que esos respaldos sean los archivos históricos exactos del inventario; no deben etiquetarse como originales históricos ni descargarse como si lo fueran.
+Las rutas históricas de Casa Acacia en `casaacacia.com` siguen siendo la fuente principal. Se mantienen respaldos remotos para errores de carga; no se han verificado como archivos históricos originales. Los archivos locales originales y el logo aún deben incorporarse y revisarse visualmente.
 
-Los archivos originales locales aún deben incorporarse cuando estén disponibles. El logo también depende de la URL pública original.
+## Pendientes reales
+- Incorporar los 12 archivos fotográficos originales y el logo en el repositorio, tras recibirlos o recuperarlos con acceso autorizado.
+- Verificar visualmente que cada imagen corresponde a la propiedad y que su uso está autorizado.
+- Confirmar con el administrador los textos comerciales, servicios, políticas, pagos y cancelaciones.
+- Probar el motor de reservaciones en móvil y escritorio; comprobar si permite iframe o exige abrir una pestaña externa.
+- Ejecutar y verificar GitHub Actions / GitHub Pages tras el último commit.
+- Añadir datos estructurados y analítica solo cuando se confirmen los datos comerciales y la política de privacidad.
 
-## Estado pendiente
-- Descargar e incorporar los 12 archivos fotográficos históricos originales y el logo.
-- Verificar visualmente cada fotografía y sus derechos/permiso de uso.
-- Confirmar el contenido de las tarjetas de experiencias y sus destinos oficiales.
-- Verificar desde un navegador real el motor de reservas y la compatibilidad del iframe.
-- Probar la compilación y la publicación de GitHub Pages después del último commit.
-- Integrar Cloudbeds solo con credenciales, identificador de propiedad y documentación proporcionados por el administrador autorizado.
+## Publicación
+Cada push a `main` ejecuta `.github/workflows/pages.yml`, que compila con Vite y publica `dist` en GitHub Pages. URL esperada: https://reprochr.github.io/casa-acacia-holbox/
 
-## Seguridad de publicación
 No modificar DNS ni el dominio oficial `casaacacia.com` sin autorización expresa.
