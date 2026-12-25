@@ -5,9 +5,24 @@ import { siteContent } from "./lib/siteContent.js";
 
 const logoUrl = "https://casaacacia.com/wp-content/uploads/Casa_acacia_logo_clear_web.png";
 const cocosLogoUrl = "https://l.icdbcdn.com/oh/8cf244e3-5bb3-4e9c-9072-8a3aa656debb.jpg?w=500";
-const bookingListings = {
+// Lodgify booking URLs are supplied through Vite environment variables once
+// the property owner provides the official URLs. Until then, keep the current
+// booking destinations as a clearly identified fallback.
+const lodgifyBookingListings = {
+  casa: import.meta.env.VITE_LODGIFY_CASA_URL?.trim() || "",
+  cocos: import.meta.env.VITE_LODGIFY_COCOS_URL?.trim() || "",
+};
+const fallbackBookingListings = {
   casa: "https://holboxbeachrental.com/en/casa-acacia",
   cocos: "https://holboxbeachrental.com/en/los-cocos-holbox-beach-rental",
+};
+const bookingListings = {
+  casa: lodgifyBookingListings.casa || fallbackBookingListings.casa,
+  cocos: lodgifyBookingListings.cocos || fallbackBookingListings.cocos,
+};
+const isLodgifyConfigured = {
+  casa: Boolean(lodgifyBookingListings.casa),
+  cocos: Boolean(lodgifyBookingListings.cocos),
 };
 const photos = [
   "https://casaacacia.com/wp-content/uploads/Casa_color-1.jpg",
@@ -318,7 +333,7 @@ export default function HomePage() {
       <footer className="footer"><a className="wordmark footer-mark" href="#inicio"><img src={logoUrl} alt="Casa Acacia" /></a><span>{t.footer.tagline}</span><div><a href="#politicas">{t.footer.policies}</a><button type="button" className="footer-contact" onClick={showContact}>{t.footer.contact}</button><button className="footer-book" type="button" onClick={openBooking}>{t.footer.book} <ArrowUpRight size={13}/></button></div><small>© {new Date().getFullYear()} CASA ACACIA</small></footer>
 
 
-      {bookingOpen && <div className={`booking-overlay${bookingClosing ? " is-closing" : ""}`} style={{ "--booking-origin-x": bookingOrigin.x, "--booking-origin-y": bookingOrigin.y }} role="dialog" aria-modal="true" aria-label={lang === "es" ? "Reservaciones" : "Bookings"} aria-describedby="booking-guidance"><div className="booking-close"><button className="booking-back" type="button" onClick={closeBooking} aria-label={lang === "es" ? "Cerrar reservas" : "Close booking"}><X size={22}/><span>{bookingProperty === "cocos" ? "LOS COCOS · HOLBOX" : "CASA ACACIA · HOLBOX"}</span></button><small>{bookingProperty === "cocos" ? "LOS COCOS HOLBOX" : "CASA ACACIA"}</small><span className="booking-property-label">{lang === "es" ? "Reservaciones" : "Reservations"}</span><a className="booking-external" href={bookingListings[bookingProperty]} target="_blank" rel="noopener noreferrer">{lang === "es" ? "Ver disponibilidad y tarifas" : "View availability & rates"} <ArrowUpRight size={12}/></a></div><div className="booking-safety-note" id="booking-guidance">{lang === "es" ? "Consulta fechas, tarifas y condiciones en la plataforma oficial. Si el calendario no carga aquí, usa «Ver disponibilidad y tarifas»." : "Check dates, rates and terms on the official platform. If the calendar does not load here, use “View availability & rates”."}</div><iframe title={bookingProperty === "cocos" ? "Reservar Los Cocos" : "Reservar Casa Acacia"} src={bookingListings[bookingProperty]} allow="fullscreen" referrerPolicy="strict-origin-when-cross-origin"/></div>}
+      {bookingOpen && <div className={`booking-overlay${bookingClosing ? " is-closing" : ""}`} style={{ "--booking-origin-x": bookingOrigin.x, "--booking-origin-y": bookingOrigin.y }} role="dialog" aria-modal="true" aria-label={lang === "es" ? "Reservaciones" : "Bookings"} aria-describedby="booking-guidance"><div className="booking-close"><button className="booking-back" type="button" onClick={closeBooking} aria-label={lang === "es" ? "Cerrar reservas" : "Close booking"}><X size={22}/><span>{bookingProperty === "cocos" ? "LOS COCOS · HOLBOX" : "CASA ACACIA · HOLBOX"}</span></button><small>{bookingProperty === "cocos" ? "LOS COCOS HOLBOX" : "CASA ACACIA"}</small><span className="booking-property-label">{lang === "es" ? "Reservaciones" : "Reservations"}</span><a className="booking-external" href={bookingListings[bookingProperty]} target="_blank" rel="noopener noreferrer">{lang === "es" ? "Ver disponibilidad y tarifas" : "View availability & rates"} <ArrowUpRight size={12}/></a></div><div className="booking-safety-note" id="booking-guidance">{isLodgifyConfigured[bookingProperty] ? (lang === "es" ? "Motor de reservas Lodgify conectado. Confirma disponibilidad, tarifas y condiciones antes de completar tu reserva." : "Lodgify booking engine connected. Confirm availability, rates and terms before completing your reservation.") : (lang === "es" ? "La conexión oficial con Lodgify está pendiente de los enlaces de la cuenta del propietario. Por ahora se muestra el canal de reserva existente; confirma disponibilidad y condiciones directamente allí." : "The official Lodgify connection is awaiting the property owner's account links. For now, the existing booking channel is shown; confirm availability and terms directly there.")}</div><iframe title={bookingProperty === "cocos" ? "Reservar Los Cocos" : "Reservar Casa Acacia"} src={bookingListings[bookingProperty]} allow="fullscreen" referrerPolicy="strict-origin-when-cross-origin"/></div>}
       {contactNotice && <a className="contact-notice" href="mailto:info@casaacacia.com" role="status">{lang === "es" ? "Escribir a info@casaacacia.com" : "Email info@casaacacia.com"} <ArrowUpRight size={14}/></a>}
       {lightbox >= 0 && <div className={`lightbox is-open${lightboxClosing ? " is-closing" : ""}`} style={{"--lightbox-origin-x":lightboxOrigin.x,"--lightbox-origin-y":lightboxOrigin.y}} role="dialog" aria-modal="true" aria-label={t.gallery.dialogLabel} onClick={closeLightbox}><button className="lightbox-close" onClick={(event) => { event.stopPropagation(); closeLightbox(event); }} aria-label={t.gallery.close}><X/></button><button className="lightbox-prev" onClick={(e) => {e.stopPropagation();setLightbox((lightbox + photos.length - 1)%photos.length)}} aria-label={t.gallery.prev}>‹</button><img key={photos[lightbox]} src={photos[lightbox]} onError={(event) => handlePhotoError(event, lightbox)} alt={t.gallery.enlarged} onClick={(e) => e.stopPropagation()}/><button className="lightbox-next" onClick={(e) => {e.stopPropagation();setLightbox((lightbox + 1)%photos.length)}} aria-label={t.gallery.next}>›</button><span>{String(lightbox+1).padStart(2,"0")} / {String(photos.length).padStart(2,"0")}</span></div>}
     </>
