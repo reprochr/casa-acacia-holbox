@@ -1,34 +1,38 @@
-# Casa Acacia Holbox
+# Casa Acacia & Los Cocos — Holbox
 
-**Sitio publicado (GitHub Pages):** https://reprochr.github.io/casa-acacia-holbox/  
-**Repositorio:** https://github.com/reprochr/casa-acacia-holbox
+Website built with React + Vite and deployed through GitHub Pages.
 
-Sitio web React + Vite para Casa Acacia. Publicación configurada mediante GitHub Actions y GitHub Pages.
+- Repository: https://github.com/reprochr/casa-acacia-holbox
+- Expected GitHub Pages URL: https://reprochr.github.io/casa-acacia-holbox/
+- Official domain: https://casaacacia.com/ (DNS is not changed by this project).
 
-## Desarrollo
-- Instalar dependencias: `npm install`
-- Ejecutar localmente: `npm run dev`
-- Generar compilación: `npm run build`
+## Direct booking status
 
-## Reservas y disponibilidad
-Los botones de ambas propiedades dirigen al motor externo de Holbox Beach Rental:
-- Casa Acacia: https://holboxbeachrental.com/en/casa-acacia
-- Los Cocos: https://holboxbeachrental.com/en/los-cocos-holbox-beach-rental
+The redesigned site currently provides a direct enquiry form that opens an email addressed to info@casaacacia.com. It does **not** confirm availability, create a reservation, or collect payments.
 
-El sitio incluye una comparación de las dos estancias y un acceso al calendario externo. No hay integración API confirmada con Cloudbeds/Lodgify; disponibilidad, precios y confirmación se consultan en la plataforma externa. No presentar el sitio como conectado a un PMS sin credenciales, identificador de propiedad y prueba técnica.
+The intended production architecture is:
 
-## Fotografías
-Las rutas históricas de Casa Acacia en `casaacacia.com` siguen siendo la fuente principal. Se mantienen respaldos remotos para errores de carga; no se han verificado como archivos históricos originales. Los archivos locales originales y el logo aún deben incorporarse y revisarse visualmente.
+1. Lodgify is the central property-management and booking system.
+2. Airbnb and Vrbo connect to Lodgify through their supported channel/API integrations.
+3. The website embeds Lodgify's official Search Box / booking widget.
+4. A direct reservation made through Lodgify is recorded in Lodgify and then synchronised to connected channels. Guests do not check out through Airbnb for a direct website booking, so Airbnb does not charge its booking commission on that direct transaction. Airbnb/Vrbo bookings made on those platforms still incur their applicable fees.
+5. Deposit and scheduled balance payments must be configured in Lodgify and verified by the property owner with the supported payment provider.
 
-## Pendientes reales
-- Incorporar los 12 archivos fotográficos originales y el logo en el repositorio, tras recibirlos o recuperarlos con acceso autorizado.
-- Verificar visualmente que cada imagen corresponde a la propiedad y que su uso está autorizado.
-- Confirmar con el administrador los textos comerciales, servicios, políticas, pagos y cancelaciones.
-- Probar el motor de reservaciones en móvil y escritorio; comprobar si permite iframe o exige abrir una pestaña externa.
-- Ejecutar y verificar GitHub Actions / GitHub Pages tras el último commit.
-- Añadir datos estructurados y analítica solo cuando se confirmen los datos comerciales y la política de privacidad.
+## Required before activating the booking engine
 
-## Publicación
-Cada push a `main` ejecuta `.github/workflows/pages.yml`, que compila con Vite y publica `dist` en GitHub Pages. URL esperada: https://reprochr.github.io/casa-acacia-holbox/
+- The owner must provide the official Lodgify widget/embed code or approved booking URL for both properties.
+- Confirm Casa Acacia and Los Cocos are configured as separate Lodgify properties.
+- Confirm Airbnb and Vrbo API/channel connections are active for both properties.
+- Confirm rates, taxes, availability, cancellation terms, deposit percentage and balance schedule in Lodgify.
+- Test a direct booking and channel-calendar updates in a safe test process before accepting live payments.
+- Verify payment-provider availability for the owner's country and account. No payment gateway is promised or configured by this repository.
 
-No modificar DNS ni el dominio oficial `casaacacia.com` sin autorización expresa.
+## Development
+
+- `npm install`
+- `npm run dev`
+- `npm run build`
+
+## Assets and factual content
+
+The current design uses the existing remote property-photo URLs. They have not yet been downloaded into the repository or individually verified in this deployment. The owner should approve all photographs, property descriptions, occupancy details, amenities and house rules before launch.
