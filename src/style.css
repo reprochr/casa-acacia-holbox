@@ -305,19 +305,3 @@ html{scroll-padding-top:86px}
 .contact-notice:hover{background:var(--muted);color:var(--cream)}
 @media(max-width:800px){.journey-nav{justify-content:flex-start;padding:15px 6vw;gap:22px}.journey-nav>span{position:sticky;left:0;background:var(--cream);padding-right:4px}.journey-nav a{font-size:10px}.site-header{scroll-margin-top:0}}
 @media(prefers-reduced-motion:reduce){.skip-link,.journey-nav a{transition:none}}
-
-/* Refined interaction and visual finish */
-:root{scroll-behavior:smooth}
-::selection{background:#aeb9a7;color:#27352f}
-a,button{-webkit-tap-highlight-color:transparent}
-button:focus-visible,a:focus-visible{outline:2px solid #718673;outline-offset:4px}
-.gallery-photo img,.feature-image img,.location-image img,.los-cocos-image img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
-.gallery-photo:hover img,.feature-image:hover img,.location-image:hover img,.los-cocos-image:hover img{transform:scale(1.035)}
-.amenity-grid>div,.policy-grid>div,.experience-grid article{transition:transform .35s ease,border-color .35s ease,background .35s ease}
-.amenity-grid>div:hover,.experience-grid article:hover{transform:translateY(-5px)}
-.wordmark img{transition:opacity .25s ease,transform .35s ease}
-.wordmark:hover img{transform:scale(1.035)}
-.button,.nav-book,.footer-book{transition:transform .25s ease,background .25s ease,color .25s ease,box-shadow .25s ease}
-.button:hover,.nav-book:hover,.footer-book:hover{transform:translateY(-2px);box-shadow:0 9px 24px #1c30251a}
-.mobile-booking{backdrop-filter:blur(14px)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
