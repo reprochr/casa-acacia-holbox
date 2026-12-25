@@ -90,7 +90,7 @@ export default function HomePage(){
     </section>
     <section className="intro section" id="experiencia"><div className="intro-photo"><img src={images.terrace} alt="Terraza de la propiedad"/></div><div className="intro-text"><span className="eyebrow dark">{t.location}</span><h2>{t.experienceTitle}</h2><p>{t.experience}</p><div className="small-rule"/></div></section>
     <section className="stays section" id="estancias"><div className="section-heading"><span className="eyebrow dark">CASA ACACIA · LOS COCOS</span><h2>{t.stays}</h2><p>{t.staySub}</p></div><div className="stay-grid">
-      <article className="stay-card"><div className="stay-image"><img src={images.living} alt="Interior de Casa Acacia" loading="lazy"/><span>01 / CASA ACACIA</span></div><div className="stay-info"><h3>{t.casaTitle}</h3><p>{t.casaText}</p><a href="#reservar" onClick={()=>setPropertyFromAnchor("Casa Acacia")}>{t.discover}<ArrowUpRight size={16}/></a></div></article>
+      <article className="stay-card"><div className="stay-image"><img src={images.living} alt="Interior de Casa Acacia" loading="lazy"/><span>01 / CASA ACACIA</span></div><div className="stay-info"><h3>{t.casaTitle}</h3><p>{t.casaText}</p><a href="#reservar">{t.discover}<ArrowUpRight size={16}/></a></div></article>
       <article className="stay-card"><div className="stay-image"><img src={images.cocos} alt="Los Cocos en Holbox" loading="lazy"/><span>02 / LOS COCOS</span></div><div className="stay-info"><h3>{t.cocosTitle}</h3><p>{t.cocosText}</p><a href="#reservar">{t.discover}<ArrowUpRight size={16}/></a></div></article>
     </div></section>
     <section className="gallery section" id="galeria"><div className="section-heading"><span className="eyebrow">A SLOWER KIND OF STAY</span><h2>{t.gallery}</h2><p>{t.gallerySub}</p></div><div className="gallery-grid"><img src={images.room} alt="Habitación de Casa Acacia" loading="lazy"/><img src={images.detail} alt="Detalle de la estancia" loading="lazy"/><img src={images.terrace} alt="Espacio exterior" loading="lazy"/></div></section>
@@ -98,9 +98,4 @@ export default function HomePage(){
     <section className="island" id="holbox"><div><span className="eyebrow">QUINTANA ROO · MÉXICO</span><h2>{t.locationTitle}</h2><p>{t.locationText}</p><a href="https://www.google.com/maps/search/?api=1&query=Holbox+Quintana+Roo+Mexico" target="_blank" rel="noreferrer"> {lang==="es"?"Explorar Holbox":"Explore Holbox"} <ArrowUpRight size={16}/></a></div></section>
     <footer className="footer"><a className="brand brand-footer" href="#inicio"><span className="brand-mark">CA</span><span>CASA ACACIA<small>HOLBOX · MÉXICO</small></span></a><div><p>{t.footer}</p><a href="mailto:info@casaacacia.com">info@casaacacia.com</a></div><span className="footer-note">© {new Date().getFullYear()} CASA ACACIA · HOLBOX</span></footer>
   </main>;
-}
-
-function setPropertyFromAnchor(property) {
-  const select=document.querySelector('.enquiry-form select');
-  if(select) select.value=property;
 }
