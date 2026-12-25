@@ -6,26 +6,36 @@ Website built with React + Vite and deployed through GitHub Pages.
 - Expected GitHub Pages URL: https://reprochr.github.io/casa-acacia-holbox/
 - Official domain: https://casaacacia.com/ (DNS is not changed by this project).
 
-## Direct booking status
+## Booking integration — current state
 
-The redesigned site currently provides a direct enquiry form that opens an email addressed to info@casaacacia.com. It does **not** confirm availability, create a reservation, or collect payments.
+The site retains its existing booking destinations as a fallback. The code is now prepared to use separate Lodgify booking URLs for Casa Acacia and Los Cocos through Vite environment variables:
 
-The intended production architecture is:
+- `VITE_LODGIFY_CASA_URL`
+- `VITE_LODGIFY_COCOS_URL`
 
-1. Lodgify is the central property-management and booking system.
-2. Airbnb and Vrbo connect to Lodgify through their supported channel/API integrations.
-3. The website embeds Lodgify's official Search Box / booking widget.
-4. A direct reservation made through Lodgify is recorded in Lodgify and then synchronised to connected channels. Guests do not check out through Airbnb for a direct website booking, so Airbnb does not charge its booking commission on that direct transaction. Airbnb/Vrbo bookings made on those platforms still incur their applicable fees.
-5. Deposit and scheduled balance payments must be configured in Lodgify and verified by the property owner with the supported payment provider.
+Copy `.env.example` to `.env.local` for local development, or add the variables as GitHub Actions repository secrets/variables and expose them to the build step. Never commit private API keys, account passwords, payment credentials or secret tokens.
 
-## Required before activating the booking engine
+**Important:** these URL settings are a configuration seam, not proof of a working Lodgify integration. The actual Lodgify Search Box/widget may require its official embed snippet and property-specific identifiers. Once the owner supplies that code, the integration must be implemented according to the exact snippet and tested. Until then, the existing external booking destinations remain in use and the booking panel explains that Lodgify is pending.
 
-- The owner must provide the official Lodgify widget/embed code or approved booking URL for both properties.
-- Confirm Casa Acacia and Los Cocos are configured as separate Lodgify properties.
-- Confirm Airbnb and Vrbo API/channel connections are active for both properties.
-- Confirm rates, taxes, availability, cancellation terms, deposit percentage and balance schedule in Lodgify.
-- Test a direct booking and channel-calendar updates in a safe test process before accepting live payments.
-- Verify payment-provider availability for the owner's country and account. No payment gateway is promised or configured by this repository.
+## Target setup requested by the owner
+
+1. Lodgify is the central property-management and booking system for both properties.
+2. Connect Casa Acacia and Los Cocos as separate Lodgify properties/listings.
+3. Connect Airbnb and Vrbo through Lodgify's supported channel/API integrations wherever available; avoid relying on iCal when a supported API connection exists.
+4. Embed Lodgify's official Search Box/booking widget in this existing React website. Keep the custom website; do not migrate it to the Lodgify site builder.
+5. Direct website bookings should be created in Lodgify and their availability synchronised to connected channels. A direct booking should not send the guest through Airbnb checkout. Bookings made on Airbnb/Vrbo still follow those platforms' applicable fees.
+6. Configure a 50% deposit at booking and the remaining balance due before arrival, if the owner's Lodgify plan and payment provider support the required schedule.
+7. Verify direct card payments and any desired Stripe, PayPal, Venmo or Wise options against the owner's country, account eligibility and Lodgify's supported payment integrations. Do not promise a payment method until it is enabled and tested.
+
+## Owner items required to finish the integration
+
+- Official Lodgify embed code / Search Box code and booking URLs for both properties.
+- Confirmation that both properties are configured separately in Lodgify.
+- Confirmation that Airbnb and Vrbo are connected to the correct Lodgify properties using supported channel connections.
+- Confirmed rates, taxes, fees, availability, cancellation rules and guest-facing policies.
+- Confirmed deposit percentage, balance due date and automatic charge settings.
+- Confirmed payment provider and accepted payment methods for the owner's account/country.
+- Permission to perform a test booking in test mode or another owner-approved safe process. Do not place a live booking or charge a real card during development.
 
 ## Development
 
